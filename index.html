@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雅思高频词闪卡</title>
+<meta name="claude:search" content="A minimal IELTS vocabulary flash card trainer of about 5,500 words that passed an audit gate built from several open word lists. Tap the card to turn it over, then tap 不知道, 模糊 or 认识. Each answer schedules the word with the open FSRS spaced repetition formulas; learning new words and reviewing due words are separate choices, so reviews can pile up without blocking new words. Includes read-aloud, filters by tier, use and topic, a daily new-word goal, and the full audit rules and rejected-word list.">
+<style>
+/* VOICE a study desk at night before the exam: quiet, exact, nothing to decorate
+   IDEA a real ruled index card from a card file. The header rule under the tags is the one signal: it turns red, amber or green with your answer
+   PICTURE a small deck on the desk, the top card lifted, its ruled face showing one headword set like a dictionary entry
+   COLOUR cool paper white #F6F7F9, card #FFFFFF, blue-black ink #1C2536, ruled-line blue #D5DDEA; answers in ink colours: red #C0433B 不知道, amber #A9781F 模糊, green #2C7A57 认识; night is a dark blue desk #10141C
+   TYPE Gentium Book Plus (SIL, made for linguistics, full IPA; bundled with the page under fonts/, with a book-serif fallback) for every English word, IPA, example and count; the system's Chinese sans for everything Chinese and every control
+   LAYOUT one centred column under 480px: header, new-or-review switch, three pile counts with no boxes, the deck, three answers that appear once the card is turned */
+@font-face{font-family:'Gentium Book Plus';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/GentiumBookPlus-400-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Gentium Book Plus';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/GentiumBookPlus-400-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/GentiumBookPlus-400-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/GentiumBookPlus-400-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/GentiumBookPlus-700-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/GentiumBookPlus-700-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#10141c);--ink:light-dark(#1c2536,#e5e9f0);--mute:light-dark(#5b6576,#98a1b0);--faint:light-dark(#98a1b0,#5c6676);--line:light-dark(#e2e6ed,#252c39);--card:light-dark(#ffffff,#171d28);--soft:light-dark(#eef1f5,#1d2431);--rule:light-dark(#d5ddea,#2a3446);--ruled:light-dark(rgb(120 148 196/.16),rgb(140 165 210/.08));--u:light-dark(#c0433b,#e5776f);--s:light-dark(#a9781f,#d7a54c);--k:light-dark(#2c7a57,#5fb88c);--shadow:light-dark(rgb(28 37 54/.10),rgb(0 0 0/.5));--serif:"Gentium Book Plus","Charis SIL","Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif","DejaVu Serif",serif;--ease:cubic-bezier(.22,.8,.24,1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:6px;min-height:44px}
+.top h1{flex:1;margin:0;font-size:17px;font-weight:600;letter-spacing:.02em}
+.top h1 span{font-weight:400;color:var(--mute);margin-left:10px;font-size:13.5px;letter-spacing:0}
+.ib{width:40px;height:40px;border-radius:12px;border:0;background:none;color:var(--mute);display:grid;place-items:center;transition:background .2s,color .2s}
+.ib:hover{background:var(--soft);color:var(--ink)}
+.ib svg{width:20px;height:20px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:12px 0 0;padding:3px;border-radius:12px;background:var(--soft)}
+.modes button{min-height:40px;border:0;border-radius:9px;background:none;color:var(--mute);font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s,box-shadow .2s}
+.modes button b{font:400 15px/1 var(--serif);color:var(--faint);font-variant-numeric:lining-nums tabular-nums}
+.modes button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 1px var(--shadow),0 3px 10px -6px var(--shadow)}
+.modes button[aria-pressed=true] b{color:var(--mute)}
+.trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 2px}
+.tray{position:relative;border:0;background:none;padding:6px 12px 9px;text-align:left;display:flex;flex-direction:column;gap:0;border-radius:0;transition:transform .2s var(--ease)}
+.tray+.tray{box-shadow:inset 1px 0 0 var(--line)}
+.tray small{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tray small i{width:6px;height:6px;border-radius:50%;background:var(--c,var(--faint))}
+.tray b{font:400 24px/1.15 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.tray::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease)}
+.tray[aria-pressed=true]::after{transform:scaleX(1)}
+.tray:hover small{color:var(--ink)}
+.tray.bump{animation:bump .5s var(--ease)}
+@keyframes bump{0%{transform:translateY(0)}35%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+.tray.bump b{color:var(--c)}
+.line{display:flex;align-items:center;gap:4px;min-height:40px;font-size:13px;color:var(--mute)}
+.line span{flex:1;text-align:center;white-space:pre;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.tb{min-height:34px;border:0;background:none;color:var(--mute);border-radius:9px;padding:0 8px;font-size:13px;transition:color .2s,background .2s}
+.tb:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.tb:disabled{opacity:.35;cursor:default}
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding:6px 0 18px}
+.scene{position:relative;width:min(100%,360px);height:min(100%,460px);min-height:300px;perspective:1400px;isolation:isolate}
+.scene::before,.scene::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:10px;background:var(--card);border:1px solid var(--line);transition:opacity .3s}
+.scene::before{transform:translateY(7px) scale(.962)}
+.scene::after{transform:translateY(13px) scale(.924);opacity:.6;z-index:-2}
+.scene:has(#empty:not([hidden]))::before,.scene:has(#empty:not([hidden]))::after,.scene:has(#load:not([hidden]))::before,.scene:has(#load:not([hidden]))::after{opacity:0}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .62s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.card.nt{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 1px var(--shadow),0 14px 30px -16px var(--shadow),0 34px 60px -40px var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.back{transform:rotateY(180deg)}
+.mover{position:absolute;inset:0;will-change:transform;border-radius:10px}
+.mover:not(.flipped){cursor:pointer}
+.mover:not(.flipped):hover .front{border-color:var(--rule)}
+.mover:not(.flipped):active .card{transform:scale(.985)}
+.mover:focus-visible{outline-offset:4px}
+.mover.toss{transition:transform .56s cubic-bezier(.55,0,.25,1),opacity .56s ease-in}
+.mover.enter{animation:enter .42s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.965)}to{opacity:1;transform:none}}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 20px;padding:15px 0 11px;font-size:12px;color:var(--mute)}
+.front .meta{border-bottom:2px solid var(--rule)}
+.meta .tg{display:flex;gap:10px;flex-wrap:wrap}
+.meta em{font-style:normal;white-space:nowrap}
+.meta .tA{color:var(--ink);font-weight:600}
+.front{background:linear-gradient(var(--card),var(--card)) 0 0/100% 50px no-repeat,repeating-linear-gradient(to bottom,transparent 0 31px,var(--ruled) 31px 32px) 0 18px var(--card)}
+.front .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:0 22px}
+.word{font:700 clamp(36px,10.5vw,48px)/1.08 var(--serif);letter-spacing:-.005em;overflow-wrap:anywhere;background:var(--card);padding:0 8px;border-radius:4px}
+.ipa{font-family:var(--serif);font-size:17px;color:var(--mute)}
+.front .ipa{background:var(--card);padding:0 6px}
+.zhq{list-style:none;margin:0;padding:0 6px;font-size:clamp(19px,5.4vw,23px);line-height:1.45;font-weight:600;background:var(--card)}
+.say{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;transition:background .2s,transform .15s}
+.say:hover{background:var(--soft)}
+.say:active{transform:scale(.94)}
+.say svg{width:18px;height:18px}
+.front .say{margin-top:10px}
+.front .foot{margin:0 auto 14px;padding:0 8px;text-align:center;font-size:12px;color:var(--faint);background:var(--card)}
+.back .verdict{order:1;height:2px;margin:0 20px;background:var(--c,var(--rule));transition:background .3s}
+.back .bb{order:2}
+.back .meta b{font-weight:600;color:var(--c)}
+.bb{flex:1;min-height:0;overflow-y:auto;padding:14px 20px 20px;overscroll-behavior:contain}
+.bb{scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent)}
+.bb::-webkit-scrollbar{display:none}
+.wl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wl b{font:700 27px/1.15 var(--serif)}
+.wl .say{width:34px;height:34px}
+.wl .say svg{width:16px;height:16px}
+.sn{list-style:none;margin:8px 0 16px;padding:0;font-size:16px;font-weight:600;line-height:1.55}
+.sn li+li{margin-top:2px}
+.ex{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px}
+.ex .say{width:30px;height:30px;flex:none;margin-top:1px}
+.ex .say svg{width:14px;height:14px}
+.ex p{margin:0;font:16px/1.5 var(--serif)}
+.ex p b{font-weight:700;text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+.ex p+p{font:13.5px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--mute);margin-top:2px}
+.col{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.col span{font:14px/1.4 var(--serif);background:var(--soft);border-radius:6px;padding:3px 9px}
+.tip{font-size:13.5px;color:var(--mute);border-left:2px solid var(--rule);padding-left:10px;margin:0 0 12px}
+.why{font-size:12px;color:var(--faint);margin:6px 0 0}
+.none{text-align:center;color:var(--mute);font-size:15px}
+.none b{display:block;color:var(--ink);font-size:19px;font-weight:600;margin-bottom:8px}
+.none .row{justify-content:center;margin-top:16px}
+.loading{color:var(--mute);font-size:14px;text-align:center;display:grid;gap:12px;justify-items:center}
+.lbar{width:180px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.acts{position:relative;height:60px;width:min(100%,360px);margin:0 auto}
+.pick,.ask{position:absolute;inset:0;display:grid;gap:10px;transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+.pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ask{place-items:center;font-size:13.5px;color:var(--faint)}
+.acts:not(.open) .pick,.acts.open .ask{opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}
+.acts.open .pick .btn{animation:rise .36s var(--ease) both}
+.acts.open .pick .btn:nth-child(2){animation-delay:.05s}
+.acts.open .pick .btn:nth-child(3){animation-delay:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{height:60px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:background .2s,border-color .2s,transform .14s var(--ease),color .2s}
+.btn span{display:flex;align-items:center;gap:8px;font-size:15.5px}
+.btn i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.btn small{font-size:12px;font-weight:400;color:var(--faint);line-height:1.2}
+.btn small:empty{display:none}
+.btn.u{--c:var(--u)}.btn.s{--c:var(--s)}.btn.k{--c:var(--k)}
+.btn:hover:not(:disabled){border-color:color-mix(in srgb,var(--c) 60%,var(--line))}
+.btn:hover:not(:disabled) span{color:var(--c)}
+.btn:active:not(:disabled){transform:scale(.97);background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default}
+.keys{text-align:center;font-size:12px;color:var(--faint);margin:12px 0 0;display:none}
+kbd{font:11px/1 var(--serif);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--mute)}
+@media(hover:hover) and (min-width:700px){.keys{display:block}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pl{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:14px}
+.pl.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgb(10 10 14/.36);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.sheet{position:fixed;inset:auto 0 0 0;margin:0;width:100%;height:min(86svh,760px);border-radius:16px 16px 0 0;display:none;flex-direction:column;box-shadow:0 -10px 40px -10px var(--shadow)}
+.sheet[open]{display:flex;animation:up .34s var(--ease)}
+@keyframes up{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}
+.sh{display:flex;align-items:center;gap:10px;padding:16px 14px 10px 20px}
+.sh h2{flex:1;margin:0;font-size:18px;font-weight:600}
+.sb{flex:1;overflow-y:auto;padding:0 20px max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.grp{padding:16px 0;border-top:1px solid var(--line)}
+.grp h3{margin:0 0 4px;font-size:14px;font-weight:600}
+.fl{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:14px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sel{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;width:100%;border:0;background:none;padding:0;text-align:left;font-size:14.5px;margin-top:6px}
+.sw i{flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .25s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .25s var(--ease)}
+.sw[aria-pressed=true] i{background:var(--k)}
+.sw[aria-pressed=true] i::after{transform:translateX(18px)}
+.tiers{display:grid;gap:10px;margin-top:10px}
+.trow{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.trow .bar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex}
+.trow .bar i{display:block;height:100%}
+.trow b{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 20px 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:13.5px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane p,.pane li{font-size:14.5px}
+.pane ol,.pane ul{padding-left:1.3em;margin:6px 0}
+.pane h3{font-size:15px;margin:18px 0 6px}
+.pane a{color:inherit;text-decoration-color:var(--faint);text-underline-offset:3px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td,th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top;font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.find{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px;margin:4px 0 6px}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;min-height:52px}
+.list .w{font:700 16px/1.3 var(--serif);overflow-wrap:anywhere}
+.list .w small{font-weight:500;color:var(--faint);margin-left:4px}
+.list .z{color:var(--mute);font-size:13px;grid-column:2}
+.list button{grid-row:1/3;grid-column:3;min-height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:13px;white-space:nowrap}
+.list li.z{display:block;color:var(--mute);font-size:13px;border:0}
+.dot{grid-row:1/3;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.k{background:var(--k)}.dot.u{background:var(--u)}.dot.s{background:var(--s)}
+.reset{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--mute)}
+.reset button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:13.5px}
+.reset .danger{border-color:var(--u);color:var(--u)}
+@media(min-width:700px){.sheet{inset:0;margin:auto;width:min(560px,92vw);height:min(82vh,760px);border-radius:16px}.app{padding-top:28px;padding-bottom:28px}}
+@media(max-height:640px){.modes{margin-top:6px}.modes button{min-height:36px}.trays{margin-top:4px}.tray{padding:4px 10px 7px}.tray b{font-size:19px}.stage{padding-bottom:12px}.scene{min-height:260px}}
+@media(prefers-reduced-motion:reduce){.acts.open .pick .btn{animation:none}.card{transition:opacity .2s}.mover.toss{transition:opacity .2s}.mover.enter,.tray.bump,.sheet[open]{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>雅思词卡<span id="today"></span></h1>
+    <button class="ib" data-open="dSet" aria-label="每日新词、复习范围、方向和发音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button class="ib" data-open="dLib" aria-label="搜词、收录标准和来源"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+  </header>
+  <div class="modes" role="group" aria-label="学新词还是复习"><button data-mode="n" id="mN">学新词<b></b></button><button data-mode="r" id="mR">复习<b></b></button></div>
+  <nav class="trays" id="trays" aria-label="三堆卡片，点一下刷那一堆"></nav>
+  <div class="line">
+    <button class="tb" id="undo" disabled>撤销</button>
+    <span id="where" aria-live="polite"></span>
+    <button class="tb" id="skip">跳过</button>
+  </div>
+  <section class="stage">
+    <div class="scene" id="scene">
+      <div class="loading" id="load" style="position:absolute;inset:0;place-content:center"><span id="loadT">正在载入词库…</span><span class="lbar"><i id="loadB"></i></span></div>
+      <div class="mover" id="mover" hidden tabindex="0" role="button" aria-label="翻到背面">
+        <div class="card" id="card">
+          <div class="face front" id="front"></div>
+          <div class="face back" id="back"></div>
+        </div>
+      </div>
+      <div class="face none" id="empty" hidden style="position:absolute;inset:0;justify-content:center;padding:24px"></div>
+    </div>
+  </section>
+  <div class="acts" id="acts">
+    <div class="pick">
+      <button class="btn u" id="bU"><span><i></i>不知道</span><small id="nU"></small></button>
+      <button class="btn s" id="bS"><span><i></i>模糊</span><small id="nS"></small></button>
+      <button class="btn k" id="bK"><span><i></i>认识</span><small id="nK"></small></button>
+    </div>
+    <div class="ask" id="ask">点卡片翻到背面</div>
+  </div>
+  <p class="keys"><kbd>空格</kbd> 翻面　<kbd>1</kbd> 不知道　<kbd>2</kbd> 模糊　<kbd>3</kbd> 认识　<kbd>Z</kbd> 撤销　<kbd>P</kbd> 读单词</p>
+</div>
+
+<dialog class="sheet" id="dSet" aria-labelledby="hSet">
+  <div class="sh"><h2 id="hSet">复习设置</h2><button class="ib" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sb">
+    <div class="grp"><h3>每天新词目标</h3>
+      <p class="fl" style="margin-top:6px">学新词和复习分开，想做哪个就点哪个，到期的词可以先攒着。复习时最容易忘的先出。间隔按记忆规律安排：记得越牢，隔得越久；不知道的词当场还会再出现一次。</p>
+      <div class="seg" data-k="newPer"><button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button></div>
+    </div>
+    <div class="grp"><h3>刷哪一堆</h3>
+      <div class="seg" data-k="mode" style="margin-top:10px"><button data-v="n">学新词</button><button data-v="r">复习到期</button><button data-v="u">不知道</button><button data-v="s">模糊</button><button data-v="us">不知道 + 模糊</button><button data-v="k">认识</button><button data-v="all">全部</button></div>
+    </div>
+    <div class="grp"><h3>出哪些卡</h3>
+      <span class="fl">重要程度</span>
+      <div class="seg" data-k="tier"><button data-v="">全部</button><button data-v="A">A 必背</button><button data-v="B">B 重要</button><button data-v="C">C 认识即可</button><button data-v="M">我加回的</button></div>
+      <label class="fl" for="skill">用途</label>
+      <select class="sel" id="skill"><option value="">全部</option><option value="L">听力拼写</option><option value="W">AWL 学术词（写作阅读）</option><option value="T">写作口语话题词</option><option value="C">剑桥真题语料里出现</option></select>
+      <label class="fl" for="topic">话题</label>
+      <select class="sel" id="topic"><option value="">全部话题</option></select>
+      <span class="fl">顺序</span>
+      <div class="seg" data-k="order"><button data-v="score">重要的先来</button><button data-v="shuf">乱序</button></div>
+    </div>
+    <div class="grp"><h3>卡片正面</h3>
+      <div class="seg" data-k="dir" style="margin-top:10px"><button data-v="en">英文，想中文</button><button data-v="zh">中文，想英文</button></div>
+    </div>
+    <div class="grp"><h3>发音</h3>
+      <span class="fl">口音</span>
+      <div class="seg" data-k="acc"><button data-v="en-GB">英音</button><button data-v="en-US">美音</button></div>
+      <span class="fl">语速</span>
+      <div class="seg" data-k="rate"><button data-v="0.75">慢</button><button data-v="0.95">正常</button></div>
+      <button class="sw" id="auto" aria-pressed="false">出卡时自动读单词<i></i></button>
+      <p class="fl" id="noTts" hidden>这个浏览器不支持朗读。</p>
+    </div>
+    <div class="grp"><h3>各等级认识了多少</h3><div class="tiers" id="tiers"></div></div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="dLib" aria-labelledby="hLib">
+  <div class="sh"><h2 id="hLib">词库</h2><button class="ib" data-close aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-p="pFind">搜词</button>
+    <button role="tab" aria-selected="false" data-p="pRule">收录标准</button>
+    <button role="tab" aria-selected="false" data-p="pRej">被筛掉的词</button>
+    <button role="tab" aria-selected="false" data-p="pSrc">来源与授权</button>
+  </div>
+  <div class="sb">
+    <div class="pane" id="pFind">
+      <input class="find" id="find" type="search" placeholder="搜英文或中文" autocomplete="off">
+      <ul class="list" id="list"></ul>
+      <div class="reset" id="reset"><button id="rst">清空学习进度</button></div>
+    </div>
+    <div class="pane" id="pRule" hidden>
+      <p id="aSum">每个候选词都按同一套规则审核，通过的才进卡组。</p>
+      <div class="tw"><table id="aTab"></table></div>
+      <h3>候选词从哪来</h3>
+      <ul>
+        <li><b>ECDICT 雅思标签</b>：开源英汉词典里标了 ielts 的 5040 个词，也提供英美语料库（COCA、BNC）词频排名和中考、四级等标签。</li>
+        <li><b>词光 Word Atlas</b>：7298 个雅思词条，带英美音标、CEFR 等级、话题、中文释义、例句、搭配。卡片内容大多来自这里。</li>
+        <li><b>AWL 学术词表</b>：Coxhead 的 570 个学术词族，按使用频率分 10 个子表。</li>
+        <li><b>剑桥真题语料</b>：开源项目“雅思词汇通”统计的剑桥雅思 4–19 及机经语料里每个词的出现记录。这里只用出现次数，不搬真题原文。</li>
+        <li><b>听力拼写清单</b>和<b>话题精选</b>：我按听力填空常考、写作口语常用整理的两份小清单。</li>
+      </ul>
+      <h3>审核规则（按顺序判断，命中一条就筛掉）</h3>
+      <ol>
+        <li>没有可用的释义：筛掉。</li>
+        <li>专有名词或缩写（大写开头、带数字或点）：筛掉，星期和月份除外。</li>
+        <li>是另一个词的复数、过去式等变形，且词光词库没有单独收：筛掉，学原形即可。</li>
+        <li>太基础：中考词，或 CEFR 为 A1、A2。目标 6.5–7 分的人基本都会，筛掉。听力拼写清单里的词例外，因为会念不等于会拼。</li>
+        <li>证据不足：上面五类来源里只出现在一处，并且真题语料里出现不到 20 次：筛掉。</li>
+        <li>太生僻：语料库排名在 2.5 万以后，真题语料里也少见，又不是 AWL 或清单词：筛掉。</li>
+        <li>只有 ECDICT 一个内容来源（没有例句）时要求更严：词频排名要在 1.5 万以内，并且至少两处来源。</li>
+      </ol>
+      <p>四级里 B1 难度的 875 个词也考虑过要不要筛掉。抽最少见的 5 个测了一下，不是都认识，所以保留。</p>
+      <h3>通过后怎么打分分级（满分约 100）</h3>
+      <ul>
+        <li>每多一处来源 +8 分，最多 40 分。</li>
+        <li>语料库词频：排名 3000 内 30 分，6000 内 24 分，1 万内 16 分，1.5 万内 10 分，2.5 万内 5 分。</li>
+        <li>真题语料出现记录多：最多 +15 分。AWL 子表 1–3 +10，4–7 +6，8–10 +3。CEFR B1 +3，B2、C1 +5。</li>
+        <li><b>A 必背</b> 72 分以上，<b>B 重要</b> 55–71 分，<b>C 认识即可</b> 55 分以下。听力拼写词至少算 B。</li>
+      </ul>
+    </div>
+    <div class="pane" id="pRej" hidden>
+      <p>觉得哪个词该留，点“加回”，它会进到“我加回的”这一组。</p>
+      <input class="find" id="rFind" type="search" placeholder="搜被筛掉的词" autocomplete="off">
+      <ul class="list" id="rList"><li class="z">打开后载入…</li></ul>
+    </div>
+    <div class="pane" id="pSrc" hidden>
+      <ul>
+        <li>卡片释义、例句、音标、搭配主要来自 <a href="https://github.com/designfuchen/word-atlas" target="_blank" rel="noopener">词光 Word Atlas</a>，Word Atlas contributors，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。这里做过筛选、打分和改格式。原项目说明这些内容由 AI 生成、自动校验，没有逐条人工审校。</li>
+        <li><a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT）：雅思标签、词频排名、中考四级标签，以及部分词的音标和释义。</li>
+        <li><a href="https://github.com/chunsi-w/ielts-vocab-cloudflare" target="_blank" rel="noopener">雅思词汇通 ielts-vocab-cloudflare</a>（MIT）：只用了真题语料出现次数。</li>
+        <li>Academic Word List：Averil Coxhead (2000)，词表数据取自 <a href="https://github.com/GTC728/WordList" target="_blank" rel="noopener">GTC728/WordList</a>，只用了词头、子表编号和词族。</li>
+        <li>英文字体 Gentium Book Plus：SIL International，<a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>，随页面一起提供。</li>
+        <li>不是官方雅思词表，与雅思主办方无关。</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TOP={daily:"日常",society:"社会",thinking:"思维观点",nature:"自然",work:"工作",health:"健康",education:"教育",emotion:"情感",science:"科学",travel:"旅行",economy:"经济",arts:"艺术",technology:"科技",government:"政府",city:"城市",environment:"环境",history:"历史",sport:"体育",media:"媒体"};
+const SRC={E:"ECDICT 雅思标签",A:"词光词库",W:"AWL 学术词",C:"剑桥真题语料",L:"听力拼写清单",T:"话题精选"};
+const TIER={A:"A 必背",B:"B 重要",C:"C 认识即可",M:"我加回的"};
+const LBL={n:"学新词",r:"复习",u:"不知道",s:"模糊",k:"认识",us:"不知道 + 模糊",all:"全部"};
+const CLR={u:"var(--u)",s:"var(--s)",k:"var(--k)",n:"var(--faint)"};
+const KEY="ielts-flash-v2";
+let st={marks:{},srs:{},newPer:"20",dayNew:0,extra:0,added:[],mode:"n",tier:"",skill:"",topic:"",order:"score",dir:"en",acc:"en-GB",rate:"0.95",auto:false,seed:1,cur:null,day:"",dayN:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st=Object.assign(st,s)}catch(e){}
+if(!st.marks||typeof st.marks!=="object")st.marks={};if(!st.srs||typeof st.srs!=="object")st.srs={};if(!Array.isArray(st.added))st.added=[];
+try{const o=JSON.parse(localStorage.getItem("ielts-flash-v1")||"null");if(o&&o.marks&&!st.migrated){for(const [w,m] of Object.entries(o.marks)){const k=w.toLowerCase();if(!st.marks[k])st.marks[k]=m==="k"?"k":"u"}st.migrated=true}}catch(e){}
+// Spaced repetition: FSRS-5, written here from its published formulas (open-spaced-repetition), default weights, 90% target recall.
+// 不知道 = Again (1), 模糊 = Hard (2), 认识 = Good (3). Each word keeps [stability in days, difficulty 1-10, last day, due day, reviews, lapses].
+const FW=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const DECAY=-0.5,FACTOR=19/81,GRADE={u:1,s:2,k:3};
+const clampD=d=>Math.min(10,Math.max(1,d));
+const D0=g=>clampD(FW[4]-Math.exp(FW[5]*(g-1))+1);
+const recall=(t,S)=>Math.pow(1+FACTOR*t/S,DECAY);
+const ivl=S=>Math.min(36500,Math.max(1,Math.round(S/FACTOR*(Math.pow(.9,1/DECAY)-1))));
+function nextD(d,g){const dp=d-FW[6]*(g-3)*(10-d)/9;return clampD(FW[7]*D0(4)+(1-FW[7])*dp)}
+function fsrs(c,g,day){
+  if(!c){const S=FW[g-1];return [S,D0(g),day,g===1?day:day+ivl(S),1,0]}
+  let [S,D,last,,reps,lapses]=c;const t=Math.max(0,day-last);
+  if(t===0)S=S*Math.exp(FW[17]*(g-3+FW[18]));
+  else{const r=recall(t,S);
+    if(g===1){S=Math.min(S,FW[11]*Math.pow(D,-FW[12])*(Math.pow(S+1,FW[13])-1)*Math.exp(FW[14]*(1-r)));lapses++}
+    else S=S*(Math.exp(FW[8])*(11-D)*Math.pow(S,-FW[9])*(Math.exp(FW[10]*(1-r))-1)*(g===2?FW[15]:1)+1)}
+  S=Math.max(.1,S);D=nextD(D,g);
+  return [S,D,day,g===1?day:day+ivl(S),reps+1,lapses];
+}
+const dayNo=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const when=n=>n<=0?"今天":n===1?"明天":n<30?n+" 天后":n<365?Math.round(n/30)+" 个月后":(Math.round(n/36.5)/10)+" 年后";
+// first visit after this update: words already sorted into piles become scheduled cards
+if(!st.v5){
+  const d0=dayNo();let h=0;
+  for(const [k,m] of Object.entries(st.marks)){if(st.srs[k])continue;h=(h*31+k.length+k.charCodeAt(0))%997;
+    const g=GRADE[m]||1,S=FW[g-1];st.srs[k]=[S,D0(g),d0,m==="k"?d0+2+h%3:m==="s"?d0+1:d0,1,0]}
+  st.mode="n";st.cur=null;st.v5=1;
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tts="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let W=[],R=null,STATS=null,ALL=[],deck=[],idx=0,flipped=false,touched=false,hist=[],busy=false;
+const key=x=>x[0].toLowerCase();
+const mk=x=>st.marks[key(x)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}};
+
+async function getJSON(url,onp){
+  const res=await fetch(url);if(!res.ok)throw new Error(res.status);
+  if(!res.body||!onp)return res.json();
+  const rd=res.body.getReader();let got=0,parts=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp(got)}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+function rng(seed){let s=seed%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647}
+function hl(ex,w){
+  const base=w.toLowerCase().split(" ")[0];
+  const stem=base.length>5?base.replace(/(e|y)$/,""):base;
+  const re=new RegExp("\\b("+stem.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[\\w-]*)","i");
+  return esc(ex).replace(re,"<b>$1</b>");
+}
+function pool(){
+  const addedSet=new Set(st.added);
+  const extra=R?R.filter(x=>addedSet.has(key(x))).map(x=>{const y=x.slice();y[13]="M";return y}):[];
+  return W.concat(extra);
+}
+function inMode(m,mode){switch(mode){case"n":return!m;case"u":return m==="u";case"s":return m==="s";case"us":return m==="u"||m==="s";case"k":return m==="k";default:return true}}
+function match(x,ignoreMode){
+  if(st.tier&&x[13]!==st.tier)return false;
+  if(st.skill&&!x[16].includes(st.skill))return false;
+  if(st.topic&&x[10]!==st.topic)return false;
+  return ignoreMode||inMode(mk(x),st.mode);
+}
+function rollDay(){if(st.day!==today()){st.day=today();st.dayN=0;st.dayNew=0;st.extra=0;return true}return false}
+const newLeft=()=>Math.max(0,(+st.newPer||20)+(st.extra||0)-(st.dayNew||0));
+function queue(kind){
+  const d=dayNo(),out=[];
+  for(let i=0;i<ALL.length;i++){const x=ALL[i];if(!match(x,true))continue;const c=st.srs[key(x)];
+    if(kind==="r"?c&&c[3]<=d:!c)out.push(i)}
+  if(kind==="r"){out.sort((a,b)=>{const A=st.srs[key(ALL[a])],B=st.srs[key(ALL[b])];return recall(d-A[2],A[0])-recall(d-B[2],B[0])});return out}
+  let f=out;if(st.order==="shuf"){const g=rng(st.seed+d);for(let i=f.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[f[i],f[j]]=[f[j],f[i]]}}
+  return f.slice(0,newLeft());
+}
+function build(){
+  ALL=pool();rollDay();
+  if(st.mode==="n"||st.mode==="r"){deck=queue(st.mode);const p=st.cur?deck.findIndex(i=>key(ALL[i])===st.cur):-1;idx=p>=0?p:0;return}
+  let ids=ALL.map((_,i)=>i).filter(i=>match(ALL[i]));
+  if(st.order==="shuf"){const r=rng(st.seed);for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}}
+  deck=ids;
+  const p=st.cur?deck.findIndex(i=>key(ALL[i])===st.cur):-1;
+  idx=p>=0?p:0;
+}
+const ipaOf=x=>{const p=st.acc==="en-US"?(x[2]||x[1]):(x[1]||x[2]);return p?`/${esc(String(p).replace(/^\/|\/$/g,""))}/`:""};
+const sayBtn=(k,l)=>tts?`<button class="say" data-say="${k}" aria-label="${l}">${SPK}</button>`:"";
+const senses=x=>x[3].split(" | ").map(s=>`<li>${esc(s)}</li>`).join("");
+function tags(x){
+  const tp=TOP[x[10]]||x[11]||"";
+  return `<span class="tg"><em class="t${x[13]}">${TIER[x[13]]}</em>${tp?`<em>${esc(tp)}</em>`:""}${x[16].includes("L")?"<em>听力拼写</em>":""}${x[17]?`<em>AWL ${x[17]}</em>`:""}</span>`;
+}
+function frontHTML(x){
+  const m=mk(x);
+  const q=st.dir==="en"
+    ?`<div class="word">${esc(x[0])}</div><div class="ipa">${ipaOf(x)}</div>${sayBtn("w","读单词")}`
+    :`<ul class="zhq">${senses(x)}</ul>`;
+  return `<div class="meta">${tags(x)}<em>${st.srs[key(x)]?(m?"上次："+LBL[m]:"复习"):"新词"}</em></div><div class="mid">${q}</div><div class="foot">${st.dir==="en"?"想好意思，点卡片翻面":"想好英文，点卡片翻面"}</div>`;
+}
+function backHTML(x){
+  const cols=x[8]?x[8].split(" ; ").map(c=>`<span>${esc(c)}</span>`).join(""):"";
+  const exs=[[x[4],x[5],"e"],[x[6],x[7],"e2"]].filter(e=>e[0]).map(e=>`<div class="ex">${sayBtn(e[2],"读例句")}<div><p>${hl(e[0],x[0])}</p>${e[1]?`<p>${esc(e[1])}</p>`:""}</div></div>`).join("");
+  const src=x[16].split("").map(c=>SRC[c]).filter(Boolean).join("、");
+  return `<div class="verdict" id="vbar"></div><div class="meta">${tags(x)}<b id="vtxt"></b></div><div class="bb"><div class="wl"><b>${esc(x[0])}</b><span class="ipa">${ipaOf(x)}</span>${sayBtn("w","读单词")}</div>
+  <ul class="sn">${senses(x)}</ul>${exs||'<p class="tip">这个词暂时没有例句。</p>'}${cols?`<div class="col">${cols}</div>`:""}${x[9]?`<p class="tip">${esc(x[9])}</p>`:""}
+  <p class="why">收录依据：${esc(src)}；得分 ${x[14]}${x[12]?`；CEFR ${esc(x[12])}`:""}${x[18]?`；语料库排名 ${x[18]}`:""}${x[20]?`；原被筛原因：${esc(x[20])}`:""}</p></div>`;
+}
+function setActs(){
+  const open=flipped&&!!deck.length;
+  $("acts").classList.toggle("open",open);
+  for(const b of ["bU","bS","bK"])$(b).disabled=!open||busy;
+  $("ask").hidden=!deck.length;
+  if(open){const x=ALL[deck[idx]],c=st.srs[key(x)],d=dayNo();
+    for(const [b,m] of [["nU","u"],["nS","s"],["nK","k"]])$(b).textContent=when(fsrs(c,GRADE[m],d)[3]-d)}
+  $("skip").disabled=!deck.length||busy;$("undo").disabled=!hist.length||busy;
+  const mv=$("mover");mv.classList.toggle("flipped",flipped);mv.setAttribute("aria-label",flipped?"单词卡背面":"翻到背面");
+}
+function emptyHTML(){
+  const f=st.tier||st.skill||st.topic;
+  const d=dayNo();let due=0,tm=0,fresh=0;
+  for(const x of ALL){if(!match(x,true))continue;const c=st.srs[key(x)];if(c){if(c[3]<=d)due++;else if(c[3]===d+1)tm++}else fresh++}
+  const goR=due?`<button class="pl" data-mode="r">复习 ${due} 个到期</button>`:"";
+  if(st.mode==="n"){
+    if(!fresh)return `<div><b>新词都学完了</b>${f?"当前筛选范围里":"词库里"}没有没见过的词了。<div class="row">${goR}${f?'<button class="pl" data-clear>清除筛选</button>':""}</div></div>`;
+    return `<div><b>今天的新词目标完成了</b>今天学了 ${st.dayNew} 个新词。想多学就继续，复习也可以留到想做的时候。<div class="row"><button class="pl pri" data-more>再学 10 个</button>${goR}</div></div>`}
+  if(st.mode==="r")return `<div><b>没有到期的词</b>${tm?`明天有 ${tm} 个词到期。`:"现在没有要复习的。"}<div class="row"><button class="pl pri" data-mode="n">学新词</button></div></div>`;
+  return `<div><b>这一堆空了</b>当前范围里没有${LBL[st.mode]}的词。<div class="row"><button class="pl pri" data-mode="n">学新词</button>${f?'<button class="pl" data-clear>清除筛选</button>':""}</div></div>`;
+}
+function render(enter){
+  $("load").hidden=true;
+  const mv=$("mover"),card=$("card");
+  mv.className="mover";mv.style.transform=mv.style.opacity="";
+  card.classList.add("nt");card.classList.remove("flip");void card.offsetWidth;card.classList.remove("nt");
+  flipped=false;
+  if(!deck.length){
+    mv.hidden=true;$("empty").hidden=false;$("empty").innerHTML=emptyHTML();
+    $("where").textContent="";st.cur=null;save();counts();setActs();return;
+  }
+  $("empty").hidden=true;mv.hidden=false;
+  const x=ALL[deck[idx]];st.cur=key(x);
+  $("front").innerHTML=frontHTML(x);$("back").innerHTML=backHTML(x);
+  $("back").setAttribute("aria-hidden","true");
+  if(enter&&!calm()){mv.classList.remove("enter");void mv.offsetWidth;mv.classList.add("enter")}
+  if(st.mode==="n")$("where").textContent=`今天第 ${(st.dayNew||0)+(st.srs[key(x)]?0:1)} 个新词`+(st.dayNew>=+st.newPer?"":`，目标 ${st.newPer}`);
+  else if(st.mode==="r")$("where").textContent=`还有 ${deck.length} 个到期`;
+  else{const fl=[st.tier&&TIER[st.tier],st.topic&&TOP[st.topic],st.order==="shuf"&&"乱序"].filter(Boolean).join("，");
+    $("where").textContent=`${LBL[st.mode]}${fl?"（"+fl+"）":""}  ${idx+1} / ${deck.length}`}
+  save();counts();setActs();
+  if(st.auto&&touched&&st.dir==="en")speak(x[0]);
+}
+function counts(){
+  rollDay();
+  const P=ALL.filter(x=>match(x,true));const c={k:0,s:0,u:0};
+  for(const x of P){const m=mk(x);if(m)c[m]++}
+  const d=dayNo();let due=0;
+  for(const x of P){const q=st.srs[key(x)];if(q&&q[3]<=d)due++}
+  $("mN").querySelector("b").textContent=`${st.dayNew||0} / ${st.newPer}`;$("mR").querySelector("b").textContent=due;
+  $("mN").setAttribute("aria-pressed",st.mode==="n");$("mR").setAttribute("aria-pressed",st.mode==="r");
+  $("mN").setAttribute("aria-label",`学新词，今天 ${st.dayNew||0} 个，目标 ${st.newPer}`);$("mR").setAttribute("aria-label",`复习，${due} 个到期`);
+  const on=st.mode==="us"?["u","s"]:[st.mode];
+  const trays=$("trays");
+  if(!trays.children.length)trays.innerHTML=["u","s","k"].map(k=>`<button class="tray" data-mode="${k}" id="tr${k}" style="--c:${CLR[k]}"><small><i></i>${LBL[k]}</small><b></b></button>`).join("");
+  for(const k of ["u","s","k"]){const t=$("tr"+k);t.querySelector("b").textContent=c[k];t.setAttribute("aria-pressed",on.includes(k));t.setAttribute("aria-label",`${LBL[k]} ${c[k]} 张，点一下刷这一堆`)}
+  $("tiers").innerHTML=["A","B","C"].concat(st.added.length?["M"]:[]).map(T=>{
+    const Q=ALL.filter(x=>x[13]===T);const q={k:0,s:0,u:0};for(const x of Q){const m=mk(x);if(m)q[m]++}const L=Q.length||1;
+    return `<div class="trow"><span>${TIER[T]}</span><span class="bar"><i style="width:${q.k/L*100}%;background:var(--k)"></i><i style="width:${q.s/L*100}%;background:var(--s)"></i><i style="width:${q.u/L*100}%;background:var(--u)"></i></span><b>${q.k} / ${Q.length}</b></div>`}).join("");
+  $("today").textContent=st.dayN?`今天 ${st.dayN} 张`:"";
+}
+let voice=null;
+function pickVoice(){if(!tts)return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>v.lang===st.acc&&/Google|Natural|Siri|Daniel|Samantha|Serena|Kate/i.test(v.name))||vs.find(v=>v.lang===st.acc)||vs.find(v=>(v.lang||"").startsWith("en"))||null}
+function speak(t){if(!tts||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=st.acc;u.rate=parseFloat(st.rate)||.95;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+// step 1: tap the card, it turns over and the three choices come up
+function flip(){
+  if(!deck.length||busy||flipped)return;touched=true;flipped=true;buzz();
+  $("card").classList.add("flip");$("back").removeAttribute("aria-hidden");
+  setActs();
+}
+// step 2: one tap on a button schedules the word and drops the card into that pile
+function pick(m){
+  if(!deck.length||busy)return;
+  if(!flipped){flip();return}
+  const x=ALL[deck[idx]],k=key(x),d=dayNo(),old=st.srs[k];
+  hist.push({k,mark:st.marks[k]||null,srs:old?old.slice():null,isNew:!old,deck:deck.slice(),idx,mode:st.mode});if(hist.length>60)hist.shift();
+  rollDay();st.dayN++;if(!old)st.dayNew=(st.dayNew||0)+1;
+  busy=true;buzz();
+  const vb=$("vbar"),vt=$("vtxt");if(vb){vb.style.setProperty("--c",CLR[m]);vt.style.setProperty("--c",CLR[m]);vt.textContent=LBL[m]}
+  for(const [b,c] of [["bU","u"],["bS","s"],["bK","k"]])$(b).style.opacity=c===m?"":".35";
+  setActs();
+  const done=()=>{
+    for(const b of ["bU","bS","bK"])$(b).style.opacity="";
+    st.marks[k]=m;st.srs[k]=fsrs(old,GRADE[m],d);
+    if(st.mode==="n"||st.mode==="r"){deck.splice(idx,1);if(m==="u")deck.splice(Math.min(idx+4,deck.length),0,ALL.indexOf(x));if(idx>=deck.length)idx=0}
+    else if(match(x)){idx=(idx+1)%deck.length}else{deck.splice(idx,1);if(idx>=deck.length)idx=0}
+    st.cur=deck.length?key(ALL[deck[idx]]):null;busy=false;render(true);
+    const t=$("tr"+m);t.classList.remove("bump");void t.offsetWidth;t.classList.add("bump");
+  };
+  if(calm()){done();return}
+  const mv=$("mover"),a=mv.getBoundingClientRect(),b=$("tr"+m).getBoundingClientRect();
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  setTimeout(()=>{mv.classList.add("toss");mv.style.transform=`translate(${dx}px,${dy}px) scale(.12) rotate(${m==="u"?-8:m==="k"?8:0}deg)`;mv.style.opacity="0";setTimeout(done,540)},160);
+}
+function skip(){if(!deck.length||busy)return;touched=true;
+  if((st.mode==="n"||st.mode==="r")&&deck.length>1){deck.push(deck.splice(idx,1)[0]);if(idx>=deck.length)idx=0}else idx=(idx+1)%deck.length;
+  render(true)}
+function undo(){
+  if(busy||!hist.length)return;const h=hist.pop();
+  if(h.mark)st.marks[h.k]=h.mark;else delete st.marks[h.k];
+  if(h.srs)st.srs[h.k]=h.srs;else delete st.srs[h.k];
+  if(st.dayN>0)st.dayN--;if(h.isNew&&st.dayNew>0)st.dayNew--;
+  if(h.mode===st.mode){deck=h.deck;idx=h.idx}else{st.cur=h.k;build()}
+  st.cur=deck.length?key(ALL[deck[idx]]):null;
+  render(true);
+}
+$("bU").addEventListener("click",()=>pick("u"));
+$("bS").addEventListener("click",()=>pick("s"));
+$("bK").addEventListener("click",()=>pick("k"));
+$("undo").addEventListener("click",undo);
+$("skip").addEventListener("click",skip);
+$("mover").addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(!b){flip();return}if(!deck.length)return;touched=true;const x=ALL[deck[idx]];speak(b.dataset.say==="e"?x[4]:b.dataset.say==="e2"?x[6]:x[0])});
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-mode]");if(p&&!busy){st.mode=p.dataset.mode;st.cur=null;syncCtl();build();render(true);return}
+  if(e.target.closest("[data-more]")){st.extra=(st.extra||0)+10;st.cur=null;build();render(true);return}
+  if(e.target.closest("[data-clear]")){st.tier=st.skill=st.topic="";syncCtl();st.cur=null;build();render(true);return}
+  const o=e.target.closest("[data-open]");if(o){if(o.dataset.open==="dLib")list();$(o.dataset.open).showModal();return}
+  const c=e.target.closest("[data-close]");if(c)c.closest("dialog").close();
+});
+for(const d of document.querySelectorAll("dialog"))d.addEventListener("click",e=>{if(e.target===d)d.close()});
+document.addEventListener("keydown",e=>{
+  if(document.querySelector("dialog[open]"))return;
+  const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA"||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==="1"||k==="ArrowLeft"){e.preventDefault();pick("u")}
+  else if(k==="2"||k==="ArrowUp"){e.preventDefault();pick("s")}
+  else if(k==="3"||k==="ArrowRight"){e.preventDefault();pick("k")}
+  else if((k===" "||k==="Enter")&&tg!=="BUTTON"){e.preventDefault();flip()}
+  else if(k==="z"||k==="Z"||k==="Backspace"){e.preventDefault();undo()}
+  else if(k==="p"||k==="P"){if(deck.length){touched=true;speak(ALL[deck[idx]][0])}}
+  else if(k==="e"||k==="E"){if(deck.length){touched=true;speak(ALL[deck[idx]][4])}}
+});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ALL.length&&!busy&&st.day!==today()){st.cur=null;build();render(true)}});
+// settings
+function syncCtl(){
+  for(const s of document.querySelectorAll(".seg"))for(const b of s.children)b.setAttribute("aria-pressed",String(st[s.dataset.k])===b.dataset.v);
+  $("skill").value=st.skill;$("topic").value=st.topic;$("auto").setAttribute("aria-pressed",st.auto);
+}
+$("topic").innerHTML+=Object.entries(TOP).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+for(const s of document.querySelectorAll(".seg"))s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||busy)return;const k=s.dataset.k;st[k]=b.dataset.v;
+  if(k==="order"&&st.order==="shuf")st.seed=Math.floor(Math.random()*1e9)+1;
+  if(["mode","tier","order"].includes(k))st.cur=null;if(k==="newPer"&&st.mode!=="n"){syncCtl();save();counts();return}if(k==="acc")pickVoice();syncCtl();build();render(false)});
+for(const id of ["skill","topic"])$(id).addEventListener("change",e=>{st[id]=e.target.value;st.cur=null;build();render(false)});
+$("auto").addEventListener("click",()=>{st.auto=!st.auto;touched=true;syncCtl();save();if(st.auto&&deck.length)speak(ALL[deck[idx]][0])});
+if(!tts){$("auto").disabled=true;$("noTts").hidden=false}
+syncCtl();
+// library
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;
+  for(const t of $("tabs").children){const on=t===b;t.setAttribute("aria-selected",on);$(t.dataset.p).hidden=!on}
+  if(b.dataset.p==="pRej")loadR()});
+function list(){
+  const q=$("find").value.trim().toLowerCase();
+  const rows=[];for(let i=0;i<ALL.length&&rows.length<300;i++){const x=ALL[i];if(!q||x[0].toLowerCase().includes(q)||x[3].includes(q))rows.push(i)}
+  $("list").innerHTML=rows.length?rows.map(i=>{const x=ALL[i];return `<li><span class="dot ${mk(x)||""}"></span><span class="w">${esc(x[0])}<small>${x[13]}</small></span><span class="z">${esc(x[3].split(" | ")[0])}</span><button data-go="${i}">去刷</button></li>`}).join("")+(rows.length>=300?'<li class="z">只显示前 300 个，多输几个字母缩小范围</li>':""):'<li class="z">没有找到，可能在“被筛掉的词”里</li>';
+}
+$("find").addEventListener("input",list);
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const x=ALL[+b.dataset.go];
+  st.mode="all";st.tier=st.skill=st.topic="";syncCtl();st.cur=key(x);build();render(true);$("dLib").close()});
+$("reset").addEventListener("click",e=>{const id=e.target.id;
+  if(id==="rst")$("reset").innerHTML='<span>确定清空所有标记和复习记录？加回的词会保留。</span><button class="danger" id="rsY">清空</button><button id="rsN">取消</button>';
+  else if(id==="rsY"){st.marks={};st.srs={};st.dayNew=0;st.extra=0;hist=[];st.cur=null;build();render(true);list();$("reset").innerHTML='<span>已清空。</span><button id="rst">清空学习进度</button>'}
+  else if(id==="rsN")$("reset").innerHTML='<button id="rst">清空学习进度</button>'});
+function auditTable(){
+  if(!STATS)return;const s=STATS;
+  $("aSum").textContent=`一共审核了 ${s.candidates} 个候选词：${s.passed} 个通过（A 必背 ${s.tiers.A}，B 重要 ${s.tiers.B}，C 认识即可 ${s.tiers.C}），${s.rejected} 个被筛掉。下面是被筛掉的原因。`;
+  $("aTab").innerHTML="<thead><tr><th>被筛掉的原因</th><th>词数</th></tr></thead><tbody>"+s.reasons.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td></tr>`).join("")+"</tbody>";
+}
+async function loadR(){
+  if(R)return;
+  $("rList").innerHTML='<li class="z">正在载入被筛掉的词…</li>';
+  try{R=await getJSON("rejected.json");build();counts();rlist()}catch(e){$("rList").innerHTML='<li class="z">没能载入被筛掉的词，刷新页面再试。</li>'}
+}
+function rlist(){
+  if(!R)return;const q=$("rFind").value.trim().toLowerCase();const added=new Set(st.added);
+  const rows=[];for(const x of R){if(rows.length>=200)break;if(!q||x[0].toLowerCase().includes(q)||x[3].includes(q))rows.push(x)}
+  $("rList").innerHTML=rows.length?rows.map(x=>`<li><span class="dot"></span><span class="w">${esc(x[0])}</span><span class="z">${esc(x[20])}</span><button data-add="${esc(key(x))}">${added.has(key(x))?"移出":"加回"}</button></li>`).join("")+(rows.length>=200?'<li class="z">只显示前 200 个，输入字母缩小范围</li>':""):'<li class="z">没有找到</li>';
+}
+$("rFind").addEventListener("input",rlist);
+$("rList").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const k=b.dataset.add;
+  st.added=st.added.includes(k)?st.added.filter(a=>a!==k):st.added.concat(k);save();build();if(!flipped)render(false);else counts();rlist()});
+// boot
+(async()=>{
+  if(tts){pickVoice();try{speechSynthesis.addEventListener("voiceschanged",pickVoice)}catch(e){}}
+  try{
+    const total=3300000;
+    const [w,s]=await Promise.all([getJSON("words.json",n=>{$("loadT").textContent=`正在载入词库… ${Math.round(n/1024)} KB`;$("loadB").style.width=Math.min(100,n/total*100)+"%"}),getJSON("stats.json").catch(()=>null)]);
+    W=w;STATS=s;auditTable();
+    if(st.added.length)await loadR();
+    build();render(true);
+  }catch(e){$("loadT").textContent="词库没有载入成功，刷新页面再试一次。"}
+})();
+}
+</script>
+</body>
+</html>
